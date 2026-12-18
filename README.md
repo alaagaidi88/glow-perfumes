@@ -1,6 +1,6 @@
 # Glow Perfumes
 
-[Try the demo](https://alaagaidi88.github.io/glow-perfumes/) · [Browser tests](tests/store.spec.ts) · [Build history](https://github.com/alaagaidi88/glow-perfumes/actions)
+[Live Demo](https://alaagaidi88.github.io/glow-perfumes/) · [Browser tests](tests/store.spec.ts) · [Build history](https://github.com/alaagaidi88/glow-perfumes/actions)
 
 A French-language fragrance shop built with Angular 21 and TypeScript. Search nine perfumes by name, brand or scent note, then follow a simulated order from the basket to the inventory dashboard. Prices are in Tunisian dinars.
 
