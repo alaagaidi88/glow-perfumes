@@ -1,0 +1,76 @@
+<section class="page-shell">
+  <div class="page-title">
+    <p class="eyebrow">Checkout</p>
+    <h1>Mon panier</h1>
+  </div>
+
+  @if (cart.items().length) {
+  <div class="cart-layout">
+    <div class="items">
+      @for (item of cart.items(); track item.product.id) {
+      <article class="cart-item">
+        <img [src]="item.product.imageUrl" [alt]="item.product.name" />
+        <div>
+          <p class="brand">{{ item.product.brand }}</p>
+          <h2>{{ item.product.name }}</h2>
+          <p>{{ item.product.price | currency:'TND':'code':'1.0-0':'fr' }}</p>
+        </div>
+        <div class="quantity">
+          <button
+            type="button"
+            (click)="cart.updateQuantity(item.product.id, item.quantity - 1)"
+          >
+            -
+          </button>
+          <span>{{ item.quantity }}</span>
+          <button
+            type="button"
+            (click)="cart.updateQuantity(item.product.id, item.quantity + 1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="text-btn"
+          type="button"
+          (click)="cart.remove(item.product.id)"
+        >
+          Retirer
+        </button>
+      </article>
+      }
+    </div>
+
+    <form class="checkout" (submit)="$event.preventDefault();submitOrder()">
+      <h2>Récapitulatif</h2>
+      <p>
+        Simulation locale avec un profil fictif. Aucun paiement ni envoi réel.
+      </p>
+      <div class="total">
+        <span>Total</span>
+        <strong
+          >{{ cart.subtotal() | currency:'TND':'code':'1.0-0':'fr' }}</strong
+        >
+      </div>
+
+      <button class="primary-btn" type="submit" [disabled]="isSaving()">
+        {{ isSaving() ? 'Enregistrement...' : 'Simuler la commande' }}
+      </button>
+      @if (status()) {
+      <p class="status">{{ status() }}</p>
+      }
+    </form>
+  </div>
+  } @else {
+  <div class="empty">
+    <h2>Votre panier est vide</h2>
+    <p>
+      Ajoutez une fragrance depuis la boutique pour préparer votre commande.
+    </p>
+    <a class="primary-btn" routerLink="/">Voir la boutique</a>
+    @if (status()) {
+    <p class="status">{{ status() }}</p>
+    }
+  </div>
+  }
+</section>

@@ -1,0 +1,42 @@
+nav,
+div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+nav {
+  padding: 20px 6%;
+  background: #fffcf9;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+}
+a:hover {
+  color: #ba5774;
+}
+.logo {
+  font:
+    30px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.bag {
+  border: 1px solid #62364a;
+  border-radius: 32px;
+  padding: 11px 21px;
+}
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+  div {
+    gap: 18px;
+  }
+  .bag {
+    padding: 8px;
+  }
+}

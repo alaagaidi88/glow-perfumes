@@ -1,0 +1,179 @@
+<section class="page-shell">
+  <div class="page-title">
+    <p class="eyebrow">Back office</p>
+    <div class="admin-header">
+      <h1>Gestion</h1>
+      <span>Démonstration · données de cet onglet</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <article>
+      <span>Parfums</span>
+      <strong>{{ totalProducts() }}</strong>
+    </article>
+    <article>
+      <span>Stock total</span>
+      <strong>{{ totalStock() }}</strong>
+    </article>
+    <article>
+      <span>Valeur stock</span>
+      <strong
+        >{{ inventoryValue() | currency:'TND':'code':'1.0-0':'fr' }}</strong
+      >
+    </article>
+    <article>
+      <span>Commandes</span>
+      <strong>{{ totalOrders() }}</strong>
+    </article>
+  </div>
+
+  <div class="admin-grid">
+    <form class="admin-form" #productForm="ngForm" (ngSubmit)="addProduct()">
+      <h2>Ajouter un parfum</h2>
+      <p class="form-hint">
+        Ajoutez une nouvelle fragrance avec son prix en TND, son stock et une
+        image.
+      </p>
+
+      <input
+        name="brand"
+        placeholder="Marque"
+        [(ngModel)]="product.brand"
+        required
+      />
+      <input
+        name="name"
+        placeholder="Nom du parfum"
+        [(ngModel)]="product.name"
+        required
+      />
+      <textarea
+        name="description"
+        placeholder="Description"
+        [(ngModel)]="product.description"
+        required
+      ></textarea>
+      <input
+        name="notes"
+        placeholder="Notes: rose, musc, ambre..."
+        [(ngModel)]="product.notes"
+        required
+      />
+      <input
+        name="price"
+        placeholder="Prix en TND"
+        type="number"
+        min="1"
+        [(ngModel)]="product.price"
+        required
+      />
+      <input
+        name="stock"
+        placeholder="Stock"
+        type="number"
+        min="0"
+        [(ngModel)]="product.stock"
+        required
+      />
+      <input
+        name="imageUrl"
+        placeholder="URL de l image"
+        [(ngModel)]="product.imageUrl"
+        required
+      />
+
+      <div class="check-row">
+        <label>
+          <input name="isNew" type="checkbox" [(ngModel)]="product.isNew" />
+          Nouveau produit
+        </label>
+      </div>
+
+      <button
+        type="submit"
+        class="primary-btn"
+        [disabled]="productForm.invalid || isSaving()"
+      >
+        {{ isSaving() ? 'Ajout en cours...' : 'Ajouter' }}
+      </button>
+
+      @if (status()) {
+      <p class="status">{{ status() }}</p>
+      }
+    </form>
+
+    <div class="admin-panel">
+      <h2>Catalogue</h2>
+      <p class="form-hint">
+        Les nouveaux parfums ajoutes ici apparaissent directement dans la
+        boutique.
+      </p>
+      <div class="mini-list">
+        @for (product of products(); track product.id) {
+        <article>
+          <img [src]="product.imageUrl" [alt]="product.name" />
+          <div>
+            <strong>{{ product.name }}</strong>
+            <span
+              >{{ product.brand }} - {{ product.price |
+              currency:'TND':'code':'1.0-0':'fr' }}</span
+            >
+            <small>Stock: {{ product.stock }}</small>
+            <div class="admin-actions">
+              <input
+                type="number"
+                min="0"
+                [value]="product.stock"
+                aria-label="Stock"
+                (change)="updateStock(product.id, $any($event.target).value)"
+              />
+              <button
+                type="button"
+                class="danger-btn"
+                (click)="deleteProduct(product.id)"
+              >
+                Supprimer
+              </button>
+            </div>
+          </div>
+        </article>
+        }
+      </div>
+    </div>
+  </div>
+
+  <section class="orders-panel">
+    <h2>Commandes clients</h2>
+    @if (orders().length) {
+    <div class="orders-list">
+      @for (order of orders(); track order.id) {
+      <article>
+        <div>
+          <strong>{{ order.customer.fullName }}</strong>
+          <span
+            >{{ order.client.email }} - {{ order.total |
+            currency:'TND':'code':'1.0-0':'fr' }}</span
+          >
+          <small
+            >{{ order.items.length }} article(s) - {{ order.createdAt |
+            date:'short':'':'fr' }}</small
+          >
+        </div>
+        <select
+          [value]="order.status"
+          (change)="updateOrderStatus(order.id, $any($event.target).value)"
+        >
+          <option value="nouvelle">Nouvelle</option>
+          <option value="preparation">Préparation</option>
+          <option value="livree">Livrée</option>
+          <option value="annulee">Annulée</option>
+        </select>
+      </article>
+      }
+    </div>
+    } @else {
+    <p class="form-hint">Aucune commande pour le moment.</p>
+    }
+  </section>
+</section>

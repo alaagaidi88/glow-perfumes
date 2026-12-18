@@ -1,0 +1,111 @@
+import { Product } from "../models/product";
+
+export const demoProducts: Product[] = [
+  {
+    id: "demo-rose",
+    name: "Éclat de Rose",
+    brand: "Maison Lumière",
+    description:
+      "Une fragrance lumineuse, florale et douce avec une finition vanille.",
+    notes: "Rose, jasmin, vanille",
+    price: 285,
+    imageUrl: "0.jpg",
+    stock: 18,
+    isNew: true,
+  },
+  {
+    id: "demo-blush",
+    name: "Blush Peony",
+    brand: "Velvet Muse",
+    description:
+      "Un parfum chic et poudré, parfait pour une signature féminine.",
+    notes: "Pivoine, musc blanc, poire",
+    price: 315,
+    imageUrl: "1.jpg",
+    stock: 12,
+    isNew: false,
+  },
+  {
+    id: "demo-gold",
+    name: "Golden Aura",
+    brand: "Nuit Paris",
+    description:
+      "Ambre solaire, fleur d’oranger et bois doux pour une allure élégante.",
+    notes: "Ambre, fleur d’oranger, santal",
+    price: 390,
+    imageUrl: "2.jpg",
+    stock: 9,
+    isNew: true,
+  },
+  {
+    id: "demo-jasmine",
+    name: "Jasmin de Carthage",
+    brand: "Sidi Bou Essence",
+    description:
+      "Un bouquet blanc lumineux inspiré des soirées d’été en bord de mer.",
+    notes: "Jasmin, néroli, musc doux",
+    price: 260,
+    imageUrl: "3.jpg",
+    stock: 16,
+    isNew: true,
+  },
+  {
+    id: "demo-oud",
+    name: "Oud Medina",
+    brand: "Atelier Ambar",
+    description:
+      "Un boisé intense et raffiné, pensé pour une signature du soir.",
+    notes: "Oud, safran, cuir",
+    price: 440,
+    imageUrl: "4.jpg",
+    stock: 7,
+    isNew: false,
+  },
+  {
+    id: "demo-citrus",
+    name: "Citrus Bloom",
+    brand: "Velvet Muse",
+    description: "Une eau fraîche, pétillante et propre pour le quotidien.",
+    notes: "Bergamote, mandarine, thé blanc",
+    price: 210,
+    imageUrl: "5.jpg",
+    stock: 22,
+    isNew: false,
+  },
+  {
+    id: "demo-noir",
+    name: "Velvet Noir",
+    brand: "Nuit Paris",
+    description:
+      "Une vanille sombre et enveloppante avec une touche de patchouli.",
+    notes: "Vanille noire, patchouli, cacao",
+    price: 365,
+    imageUrl: "6.jpg",
+    stock: 10,
+    isNew: true,
+  },
+  {
+    id: "demo-marine",
+    name: "Marine Iris",
+    brand: "Maison Lumière",
+    description:
+      "Un floral aquatique élégant, doux sur la peau et facile à porter.",
+    notes: "Iris, sel marin, bois clair",
+    price: 295,
+    imageUrl: "7.jpg",
+    stock: 14,
+    isNew: false,
+  },
+  {
+    id: "demo-amber",
+    name: "Amber Silk",
+    brand: "Atelier Ambar",
+    description:
+      "Une chaleur ambrée soyeuse avec une finition musquée très chic.",
+    notes: "Ambre, benjoin, musc",
+    price: 335,
+    imageUrl: "8.jpg",
+    stock: 11,
+    isNew: false,
+  },
+];

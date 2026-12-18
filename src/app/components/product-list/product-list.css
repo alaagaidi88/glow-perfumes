@@ -1,0 +1,136 @@
+:host {
+  display: block;
+  background: #fffcf9;
+  color: #44232c;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  background: linear-gradient(105deg, #f5ddd8, #f9eeeb);
+  position: relative;
+}
+.hero div {
+  padding: clamp(36px, 4.5vw, 88px) 0 4vw 12%;
+  z-index: 1;
+}
+.hero img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  max-width: 53%;
+  object-fit: cover;
+  object-position: 50% 68%;
+  mask-image: linear-gradient(90deg, transparent, #000 29%);
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 7.4vw/0.9 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 23px 0;
+}
+i {
+  color: #963e54;
+}
+p {
+  line-height: 1.55;
+  color: #75555a;
+}
+.hero p {
+  max-width: 385px;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+small {
+  color: #924257;
+  font: bold 11px Arial;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+button {
+  background: #572134;
+  color: white;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 40px;
+  cursor: pointer;
+}
+button:hover {
+  background: #913852;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.container {
+  padding: 24px 6% 80px;
+}
+.heading,
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+h2 {
+  font-size: 48px;
+}
+.heading {
+  margin-bottom: 12px;
+}
+input {
+  width: min(100%, 330px);
+  border: 1px solid #dcc6c2;
+  padding: 13px 20px;
+  border-radius: 44px;
+  background: transparent;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 28px;
+}
+article img {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 1.15;
+  border-radius: 14px;
+  margin-bottom: 19px;
+}
+h3 {
+  font-size: 31px;
+  letter-spacing: -0.035em;
+  margin: 12px 0;
+}
+.buy button {
+  padding: 11px 18px;
+}
+@media (max-width: 750px) {
+  .hero,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero div {
+    padding: 32px 6% 0;
+  }
+  .hero img {
+    position: static;
+    max-width: 100%;
+    height: 270px;
+    mask-image: linear-gradient(transparent, black 30%);
+  }
+  h1 {
+    font-size: 64px;
+  }
+  h2 {
+    font-size: 40px;
+    margin-bottom: 0;
+  }
+  .heading {
+    margin-bottom: 22px;
+  }
+}

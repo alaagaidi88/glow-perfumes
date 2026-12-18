@@ -1,0 +1,48 @@
+<section class="hero">
+  <div>
+    <small>GLOW PERFUMES &nbsp; / &nbsp; TUNISIE</small>
+    <h1>La peau,<br /><i>les fleurs.</i></h1>
+    <p>
+      Des roses de velours aux bois ambrés, trouvez le sillage qui vous
+      ressemble.
+    </p>
+    <button (click)="collection.scrollIntoView({behavior:'smooth'})">
+      Explorer la collection ↓
+    </button>
+  </div>
+  <img src="1.jpg" alt="Flacon de parfum et roses pâles" />
+</section>
+<section class="container" #collection>
+  <div class="heading">
+    <h2>La collection</h2>
+    <input
+      type="search"
+      placeholder="Rechercher une note, un parfum…"
+      aria-label="Rechercher"
+      (input)="query.set($any($event.target).value)"
+    />
+  </div>
+  <div class="product-grid">
+    @for(product of filtered();track product.id){
+    <article>
+      <img
+        [src]="product.imageUrl"
+        [alt]="product.name"
+        (error)="useFallbackImage($event)"
+      />
+      <small>{{product.brand}}</small>
+      <h3>{{product.name}}</h3>
+      <p>{{product.notes}}</p>
+      <div class="buy">
+        <strong>{{product.price | currency:'TND':'code':'1.0-0':'fr'}}</strong>
+        <button [disabled]="remaining(product)<=0" (click)="addToCart(product)">
+          {{!product.stock?'Épuisé':remaining(product)<=0?'Limite atteinte':'+
+          Ajouter'}}
+        </button>
+      </div>
+    </article>
+    } @empty {
+    <p>Aucune fragrance trouvée. Essayez une autre note.</p>
+    }
+  </div>
+</section>
